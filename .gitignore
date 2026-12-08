@@ -1,0 +1,119 @@
+## ---------------------------------------------------------------
+## C# / .NET
+## ---------------------------------------------------------------
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Dd]ebugPublic/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+publish/
+out/
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+.nuget/
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.userprefs
+launchSettings.local.json
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+TestResults/
+
+# Misc build artefacts
+*.pdb
+*.ilk
+*.obj
+*.pch
+*.tmp
+*.tmp_proj
+*.log
+*.binlog
+*.cache
+*.vspscc
+*.vssscc
+*_i.c
+*_p.c
+*_h.h
+*.meta
+*.iobj
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.svclog
+*.scc
+
+# ASP.NET / web
+node_modules/
+wwwroot/dist/
+*.publishproj
+*.pubxml
+*.azurePubxml
+PublishScripts/
+
+# Secrets / local config
+appsettings.*.local.json
+*.local.json
+secrets.json
+.env
+.env.*
+!.env.example
+
+# Visual Studio (in case a colleague opens the solution in VS)
+.vs/
+*.VC.db
+*.VC.opendb
+
+## ---------------------------------------------------------------
+## JetBrains Rider
+## ---------------------------------------------------------------
+.idea/
+*.sln.iml
+*.DotSettings.user
+_ReSharper*/
+*.[Rr]e[Ss]harper
+.idea_modules/
+riderModule.iml
+
+## ---------------------------------------------------------------
+## OS
+## ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
