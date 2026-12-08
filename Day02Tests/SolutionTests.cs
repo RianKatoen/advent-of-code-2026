@@ -11,7 +11,18 @@ public class SolutionTests
         var robot = new Robot(program);
         
         robot.Run();
-        Assert.Equal(3625, robot.Distance);
+        Assert.Equal(3_625, robot.Distance);
+    }
+    
+    [Fact]
+    public async Task Solution_2()
+    {
+        var program = await File.ReadAllTextAsync("input.txt");
+        var robot = new Robot(program);
+        var optimizedRobot = new Robot(robot.OptimizeProgram());
+        
+        optimizedRobot.Run();
+        Assert.Equal(6_007, optimizedRobot.Distance);
     }
     
     [Fact]
@@ -45,5 +56,22 @@ public class SolutionTests
         
         robot.Run();
         Assert.Equal(expectedDistance, robot.Distance);
+    }
+    
+    [Theory]
+    [InlineData("rybryb", "rrbbyy", 32)]
+    [InlineData("vrvbvg", "rvvvbg", 33)]
+    [InlineData("groovyyoyo", null, 55)]
+    [InlineData("roygbvroygbvroygbv", null, 103)]
+    public void Example_2_1(string program, string? optimizedProgram, int expectedDistance)
+    {
+        var robot = new Robot(program);
+        if(optimizedProgram is not null)
+            Assert.Equal(optimizedProgram, robot.OptimizeProgram());
+        
+        var optimizedRobot = new Robot(robot.OptimizeProgram());
+        optimizedRobot.Run();
+        
+        Assert.Equal(expectedDistance, optimizedRobot.Distance);
     }
 }

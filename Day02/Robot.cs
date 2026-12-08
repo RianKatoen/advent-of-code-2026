@@ -33,6 +33,54 @@ public class Robot
     }
 
     public long Distance { get; private set; }
+
+    public long DetermineDistance(Position currentPosition, Position targetPosition)
+    {
+        if(currentPosition == targetPosition) 
+            return (long)Position.Violet;
+        else if(currentPosition < targetPosition)
+            return targetPosition - currentPosition;
+        else
+            return (Position.Violet - currentPosition + 1) + (targetPosition - Position.Red);
+    }
+
+    public string PositionToString(Position position) => position switch
+    {
+        Position.Red => "r",
+        Position.Orange => "o",
+        Position.Yellow => "y",
+        Position.Green => "g",
+        Position.Blue => "b",
+        Position.Violet => "v",
+        _ => throw new ArgumentException("Unknown position: " + position)
+    };
+    
+    public string OptimizeProgram()
+    {
+        var orderedProgram = _program
+            .GroupBy(c => c)
+            .ToDictionary(g => g.Key, g => g.Count());
+        
+        var currentPosition = Position.Red;
+        var positions = orderedProgram.Keys.ToList();
+        var newProgram = "";
+        
+        while (positions.Count > 0)
+        {
+            currentPosition = positions
+                .OrderByDescending(p => DetermineDistance(currentPosition, p))
+                .First();
+               
+            positions.Remove(currentPosition);
+            var count = orderedProgram[currentPosition];
+            var letter = PositionToString(currentPosition);
+            for(var i = 0; i < count; i++)
+                newProgram += letter;
+        }
+        
+        return newProgram;
+    }
+    
     public void Run(int maxSteps = int.MaxValue)
     {
         Distance = 0;
@@ -44,13 +92,7 @@ public class Robot
             if (step++ >= maxSteps)
                 return;
             
-            if(currentPosition == position)
-                Distance += (long)Position.Violet;
-            else if(currentPosition < position)
-                Distance += position - currentPosition;
-            else
-                Distance += (Position.Violet - currentPosition + 1) + (position - Position.Red);
-            
+            Distance += DetermineDistance(currentPosition, position);
             currentPosition = position;
         }
     }
