@@ -1,21 +1,50 @@
-﻿namespace Day05;
+﻿using System.Reflection.Metadata.Ecma335;
+
+namespace Day05;
 
 public class Microwave
 {
     private Func<long, long>[] _buttons;
-    
+
     public Microwave(IEnumerable<Func<long, long>> buttons)
     {
         _buttons = buttons.ToArray();
     }
 
-    public IEnumerable<long> TurnOn(long startingValue = 0)
+    public IEnumerable<long> TurnOn(int noButtons = 0)
     {
-        yield return 0;
-        
-        foreach (var buttonA in _buttons)
-            foreach (var buttonB in _buttons)
-                foreach (var buttonC in _buttons)
-                    yield return buttonC(buttonB(buttonA(startingValue)));
+        int buttonsPressed = 0;
+        HashSet<long> previousResults = [0];
+        HashSet<long> results = [0];
+
+
+        do
+        {
+            buttonsPressed++;
+            HashSet<long> newResults = [];
+
+            foreach (var button in _buttons)
+            foreach (var result in previousResults)
+            {
+                var val = button(result);
+                if (val >= 10_000)
+                    val = result;
+
+                if (noButtons > 0 || results.Add(val))
+                    newResults.Add(val);
+            }
+
+            if (buttonsPressed == noButtons)
+            {
+                results = newResults;
+                previousResults = [];
+            }
+            else
+            {
+                previousResults = newResults;
+            }
+        } while (previousResults.Count > 0);
+
+        return results;
     }
 }
