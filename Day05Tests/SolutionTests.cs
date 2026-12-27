@@ -85,7 +85,7 @@ public class SolutionTests
                 for (var ix = 0; ix < s.Length; ix++)
                     if (s[ix] == '1')
                         s[ix] = '9';
-
+                
                 var newS = new string(s);
                 return long.Parse(newS);
             },

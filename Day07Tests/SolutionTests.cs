@@ -24,22 +24,27 @@ public class SolutionTests
         Assert.Equal((10501, 13717), finder.GetCoords("D"));
         Assert.Equal((10185, 13797), finder.GetCoords("SHOVEL"));
     }
-    
+
     [Fact]
     public async Task Solution_1()
     {
         var inputs = await File.ReadAllLinesAsync("input.txt");
         var finder = new ShovelFinder(inputs);
-        
+
         Assert.Equal((10473, 16877), finder.GetCoords("SHOVEL"));
     }
-    
+
     [Fact]
     public async Task Solution_2()
     {
         var inputs = await File.ReadAllLinesAsync("input.txt");
         var finder = new ShovelFinder(inputs);
+
+        Assert.Equal(340, finder.GetLocations().Count);
+        finder.DrawMap();
         
-        Assert.Equal((10473, 16877), finder.GetCoords("X"));
+        // Line 1
+        // Assert.Equal((11927, 11577), finder.GetCoords("CCKH"));
+        // Assert.Equal((12182, 11478), finder.GetCoords("THV"));
     }
 }
